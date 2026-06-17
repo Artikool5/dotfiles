@@ -12,6 +12,7 @@ vim.o.tildeop = true
 vim.o.inccommand = "split"
 vim.o.previewheight = 20
 vim.o.winborder = "rounded"
+vim.o.swapfile = false
 
 vim.o.langmap =
   "йp,цl,уd,кw,еz,нj,гf,шo,щu,з\\,,х\\;,ъ]," ..
