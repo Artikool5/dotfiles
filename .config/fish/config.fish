@@ -12,7 +12,7 @@ function fish_user_key_bindings
 end
 
 alias ea_toggle "com.github.wwmm.easyeffects --bypass 1 && com.github.wwmm.easyeffects --bypass 2"
-function files2clipboard
+function ftoclip
     bat --style header --decorations always $argv | fish_clipboard_copy
 end
 
