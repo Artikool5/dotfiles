@@ -6,6 +6,11 @@ if status is-interactive
     set -gx BAT_THEME "Catppuccin Mocha"
 end
 
+function fish_user_key_bindings
+    bind --erase --mode default ctrl-v
+    bind ctrl-alt-v '_fzf_search_variables (set --show | psub) (set --names | psub)'
+end
+
 alias ea_toggle "com.github.wwmm.easyeffects --bypass 1 && com.github.wwmm.easyeffects --bypass 2"
 function files2clipboard
     bat --style header --decorations always $argv | fish_clipboard_copy
