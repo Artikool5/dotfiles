@@ -6,3 +6,5 @@ vim.keymap.set('n', '<leader>;', function()
     local line = vim.fn.getline('.')
     vim.fn.setline(".", line .. ";")
 end, { desc = "Append semicolon at end of line" })
+
+vim.keymap.set('n', '<leader>qr', ':RestoreSession ', { desc = "RestoreSession"})
