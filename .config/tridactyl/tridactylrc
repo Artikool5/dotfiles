@@ -1,0 +1,28 @@
+theme vimium
+editorcmd kitty nvim
+smoothscroll true
+hintchars shtareniwfdobmckluni
+tabsort mru
+modeindicatorshowkeys true
+tabclosepinned false
+markjumpnoisy false
+bmarkweight 10
+
+unbind <<
+unbind >>
+
+bind yg composite js "git clone " + document.location.href.replace(/https?:\/\//,"git@").replace("/",":").replace(/$/,".git") | clipboard yank
+
+bind gs fillcmdline goto
+bind gb fillcmdline bmarks
+bind gr reader
+bind gR reader --tab
+
+bind ^ tab #
+bind x composite tab #; tabdiscard #
+" Makes more sense to me with vertical tabs
+bind J tabnext
+bind K tabprev
+
+" Make `g/` on GitHub take you to the search box
+bindurl ^https://github.com g/ hint -!Vc [aria-label^='search' i]
