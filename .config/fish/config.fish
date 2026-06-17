@@ -13,6 +13,8 @@ end
 
 alias updlog='bat ~/Scripts/update_log.txt'
 
+abbr sys "sudo systemctl"
+abbr sysu "systemctl --user"
 alias yy=yazi
 alias gic='git clone'
 alias ez='eza --all --icons --group-directories-first --color --hyperlink'
