@@ -133,7 +133,14 @@ function convert_audio
 end
 
 function get_audio
-    cd "/mnt/Windows/Музыка/ASMR/" && yt-dlp --cookies-from-browser firefox -x --no-playlist "$argv[1]" && convert_audio m4a && cd -
+    z ASMR && \
+    yt-dlp --cookies-from-browser firefox -x \
+    --no-playlist --download-archive archive.txt \
+    --audio-format opus --audio-quality 64K \
+    -o "%(title)s.%(ext)s" \
+    "$argv[1]" && \
+    convert_audio -r opus && \
+    cd -
 end
 
 function clean_cache_arch
