@@ -12,8 +12,25 @@ function fish_user_key_bindings
 end
 
 alias ea_toggle "com.github.wwmm.easyeffects --bypass 1 && com.github.wwmm.easyeffects --bypass 2"
+
 function ftoclip
     bat --style header --decorations always $argv | fish_clipboard_copy
+end
+
+function checksum
+    if test "$(count $argv)" -ne 2
+        echo "Usage: checksum [FILE] [CHECKSUM]"
+        return 1
+    end
+
+    set file_to_check $argv[1]
+    set user_cksum $argv[2]
+    set computed_cksum (cksum -a sha2 -l 256 --untagged $file_to_check | string split ' ' | head -n1)
+    if test $user_cksum = $computed_cksum
+        echo "✅ Checksums match"
+    else
+        echo "❌ Checksums do not match!"
+    end
 end
 
 alias updlog='bat ~/Scripts/update_log.txt'
