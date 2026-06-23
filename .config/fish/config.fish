@@ -96,18 +96,38 @@ function y
 end
 
 function convert_audio
+    argparse 'r/recent' -- $argv
+
     if test (count $argv) -ne 1
-        echo "Usage: convert_audio EXTENSION"
+        echo "Usage: convert_audio [FLAGS] EXTENSION"
+        echo "Available flags:"
+        echo
+        printf "-r, --recent:\t Convert only recently added files\n"
         return 1
     end
 
+    if set -q _flag_recent
+        set -f recent --changed-within 1min
+    end
+
     set ext $argv[1]
-    for f in *.$ext
-        set output (string replace -r "\.$ext\$" '.opus' "$f")
+    set files (fd -e $ext $recent)
+
+    for f in $files
+        set is_opus
+        if test $ext = "opus"
+            set is_opus 1
+            set output (string replace -r "\.$ext\$" '.tmp.opus' "$f")
+        else
+            set output (string replace -r "\.$ext\$" '.opus' "$f")
+        end
+
         ffmpeg -n -i "$f" -c:a libopus -vbr on -b:a 64k "$output"
-        echo $status
         if test $status -eq 0
             trash "$f"
+            if test is_opus
+                mv $output $f
+            end
         end
     end
 end
