@@ -4,16 +4,64 @@ if status is-interactive
     set -x MANWIDTH 100
     set -g fish_greeting
     set -gx BAT_THEME "Catppuccin Mocha"
+
+    function fish_user_key_bindings
+        bind --erase --mode default ctrl-v
+        bind ctrl-alt-v '_fzf_search_variables (set --show | psub) (set --names | psub)'
+    end
+
+    fish_config theme choose catppuccin-mocha
 end
 
-function fish_user_key_bindings
-    bind --erase --mode default ctrl-v
-    bind ctrl-alt-v '_fzf_search_variables (set --show | psub) (set --names | psub)'
-end
 
+
+
+# ALIASES
+abbr sys "sudo systemctl"
+abbr sysu "systemctl --user"
+alias yy=yazi
+alias gic='git clone'
+alias ez='eza --all --icons --group-directories-first --color --hyperlink'
+alias ezl='ez --long'
+alias nv=nvim
+alias vim=nvim
+alias vi=nvim
+alias hx=helix
+alias mkdir='mkdir -p'
+
+
+# UTILITIES
 alias ea_toggle "com.github.wwmm.easyeffects --bypass 1 && com.github.wwmm.easyeffects --bypass 2"
+alias grub-update='sudo grub-mkconfig -o /boot/grub/grub.cfg'
+alias updlog='bat ~/Scripts/update_log.txt'
 
-function ftoclip
+set ping_IP "8.8.8.8"
+alias pingi="ping $ping_IP"
+alias ping1="ping -c 10 $ping_IP"
+alias ping2="ping -c 25 $ping_IP"
+
+alias reflect_custom="sudo reflector --country 'Germany,Russia' --sort rate --verbose --fastest 15 --save /etc/pacman.d/mirrorlist"
+
+
+# CONFIGS
+set -x EDITOR nvim
+set -x SUDO_EDITOR nvim
+set -x VISUAL_EDITOR kwrite
+alias nvtest 'NVIM_APPNAME="nvim-test" nvim'
+
+alias fishconf="$EDITOR ~/.config/fish/config.fish"
+alias fishsrc='source ~/.config/fish/config.fish'
+alias gitconf="$EDITOR ~/.config/git/config"
+alias sshconf="$EDITOR ~/.ssh/config"
+alias nvimconf="z nvim &&$EDITOR ~/.config/nvim/ &&cd -"
+alias kanataconf="$EDITOR ~/.config/kanata/"
+alias kittyconf="$EDITOR ~/.config/kitty/kitty.conf"
+alias hyprconf="$EDITOR ~/.config/hypr/hyprland.conf"
+
+
+# FUNCTIONS
+
+function toclip
     bat --style header --decorations always $argv | fish_clipboard_copy
 end
 
@@ -32,53 +80,6 @@ function checksum
         echo "❌ Checksums do not match!"
     end
 end
-
-alias updlog='bat ~/Scripts/update_log.txt'
-
-abbr sys "sudo systemctl"
-abbr sysu "systemctl --user"
-alias yy=yazi
-alias gic='git clone'
-alias ez='eza --all --icons --group-directories-first --color --hyperlink'
-alias ezl='ez --long'
-alias nv=nvim
-alias vim=nvim
-alias vi=nvim
-alias hx=helix
-alias mkdir='mkdir -p'
-alias grub-update='sudo grub-mkconfig -o /boot/grub/grub.cfg'
-
-set ping_IP "8.8.8.8"
-alias pingi="ping $ping_IP"
-alias ping1="ping -c 10 $ping_IP"
-alias ping2="ping -c 25 $ping_IP"
-
-function xbox
-    xboxdrv \
-        --evdev-absmap ABS_X=x1,ABS_Y=y1,ABS_RZ=y2,ABS_Z=x2,ABS_HAT0X=dpad_x,ABS_HAT0Y=dpad_y \
-        --axismap -Y1=Y1,-Y2=Y2 \
-        --evdev-keymap BTN_TOP=x,BTN_TRIGGER=y,BTN_THUMB2=a,BTN_THUMB=b,BTN_BASE3=back,BTN_BASE4=start,BTN_BASE=lt,BTN_BASE2=rt,BTN_TOP2=lb,BTN_PINKIE=rb,BTN_BASE5=tl,BTN_BASE6=tr \
-        --mimic-xpad --silent --deadzone 55 \
-        --evdev /dev/input/event$argv[1]
-end
-
-alias reflect_custom="sudo reflector --country 'Germany,Russia' --sort rate --verbose --fastest 15 --save /etc/pacman.d/mirrorlist"
-alias lute="z lute && source myenv/bin/activate.fish && python -m lute.main && z"
-
-# CONFIGS
-set -x EDITOR nvim
-set -x SUDO_EDITOR nvim
-set -x VISUAL_EDITOR kwrite
-alias nvtest 'NVIM_APPNAME="nvim-test" nvim'
-
-alias fishconf="$EDITOR ~/.config/fish/config.fish"
-alias fishsrc='source ~/.config/fish/config.fish'
-alias gitconf="$EDITOR ~/.config/git/config"
-alias sshconf="$EDITOR ~/.ssh/config"
-alias nvimconf="z nvim &&$EDITOR ~/.config/nvim/ &&cd -"
-alias kanataconf="$EDITOR ~/.config/kanata/"
-alias kittyconf="$EDITOR ~/.config/kitty/kitty.conf"
-alias hyprconf="$EDITOR ~/.config/hypr/hyprland.conf"
 
 function kanataconf_commit 
   set layout ( fd . ~/.config/kanata/ |  xargs basename -s .kbd | fzf | xargs -IXX fd -a XX ~/.config/kanata/ )
@@ -155,6 +156,9 @@ function clean_cache_arch
 
     echo "Done."
 end
+
+
+# PATH
 
 # pnpm
 set -gx PNPM_HOME "/home/artem/.local/share/pnpm"
