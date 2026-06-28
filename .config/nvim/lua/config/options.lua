@@ -14,6 +14,7 @@ vim.o.previewheight = 20
 vim.o.winborder = "rounded"
 vim.o.swapfile = false
 
+vim.opt.spelllang = { "en", "ru" }
 vim.o.langmap =
   "йp,цl,уd,кw,еz,нj,гf,шo,щu,з\\,,х\\;,ъ]," ..
   "фn,ыr,вt,аs,пg,рy,оh,лa,дe,жi,э/," ..

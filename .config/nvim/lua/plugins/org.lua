@@ -16,6 +16,9 @@ local opts = {
     },
     -- 'overview' | 'content' | 'showeverything' | 'inherit'
     org_startup_folded = "content",
+    mappings = {
+      org_return_uses_meta_return = true
+    },
   },
   org_super_agenda = {
     org_directories = { org_folder },
