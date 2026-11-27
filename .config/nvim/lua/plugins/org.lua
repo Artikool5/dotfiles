@@ -16,6 +16,7 @@ local opts = {
     },
     -- 'overview' | 'content' | 'showeverything' | 'inherit'
     org_startup_folded = "content",
+    org_hide_emphasis_markers = true,
     mappings = {
       org_return_uses_meta_return = true
     },

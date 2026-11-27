@@ -21,6 +21,8 @@ vim.api.nvim_create_autocmd("FileType", {
 
         vim.bo.complete = ".,w,b,u,t,i"
 
+        vim.cmd.Org('indent_mode');
+
         -- vim.keymap.set('i', '<S-CR>', '<cmd>lua require("orgmode").action("org_mappings.meta_return")<CR>', {
         --   silent = true,
         --   buffer = true,
@@ -35,7 +37,7 @@ vim.api.nvim_create_autocmd("FileType", {
             local parent_headine = headline.parent
 
             local line, col
-            local current_line, current_col = unpack(vim.api.nvim_win_get_cursor(0))
+            local current_line, _ = unpack(vim.api.nvim_win_get_cursor(0))
 
             if current_line ~= headline.position.start_line then
                 line = headline.position.start_line

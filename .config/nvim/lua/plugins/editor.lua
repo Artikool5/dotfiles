@@ -14,24 +14,24 @@ return {
     version = "*",
     opts = {
       keymap = { preset = "default" },
-      sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer' },
-        providers = {
-          buffer = {
-            name = 'buffer',
-            module = 'blink.cmp.sources.buffer',
-            enabled = function()
-              local filepath = vim.api.nvim_buf_get_name(0)
-              return filepath:match(vim.env.HOME .. "/documents/orgfiles/") ~= nil
-            end,
-            opts = {
-              get_bufnrs = function()
-                return vim.api.nvim_list_bufs()
-              end,
-            }
-          }
-        }
-      }
+      -- sources = {
+      --   default = { 'lsp', 'path', 'snippets', 'buffer' },
+      --   providers = {
+      --     buffer = {
+      --       name = 'buffer',
+      --       module = 'blink.cmp.sources.buffer',
+      --       enabled = function()
+      --         local filepath = vim.api.nvim_buf_get_name(0)
+      --         return filepath:match(vim.env.HOME .. "/documents/orgfiles/") ~= nil
+      --       end,
+      --       opts = {
+      --         get_bufnrs = function()
+      --           return vim.api.nvim_list_bufs()
+      --         end,
+      --       }
+      --     }
+      --   }
+      -- }
     },
   },
   { "nvim-mini/mini.align" },
