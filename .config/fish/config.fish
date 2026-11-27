@@ -138,7 +138,7 @@ function get_audio
     yt-dlp --cookies-from-browser firefox -x \
     --no-playlist --download-archive archive.txt \
     --audio-format opus --audio-quality 64K \
-    -o "%(title)s.%(ext)s" \
+    -o "%(channel)s - %(title)s.%(ext)s" \
     "$argv[1]" && \
     convert_audio -r opus && \
     cd -
